@@ -173,7 +173,7 @@ class AutomationRecord(models.Model):
         result = [x for x in orig_ids if x in result]
         if set(orig_ids) != set(result):
             # Create a virgin query
-            query = self.browse(result)._as_query()
+            query = self.browse(result)._as_query(order)
         return query
 
     def read(self, fields=None, load="_classic_read"):

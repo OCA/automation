@@ -107,3 +107,11 @@ class TestAutomationSecurity(AutomationTestCase):
         self.assertTrue(record.is_orphan_record)
         self.assertTrue(original_record)
         self.assertTrue(original_record.read())
+
+    @users("user_automation_01")
+    def test_security_read_group_without_groupby(self):
+        # The pivot view asks for the grand total with an empty groupby
+        groups = self.env["automation.record"].read_group(
+            [("configuration_id", "=", self.configuration.id)], ["__count"], []
+        )
+        self.assertEqual(1, groups[0]["__count"])
